@@ -141,6 +141,7 @@
   // ====== IMPOSTAZIONI (modificare qui) ======
   var PIXEL_ID = "856852597216949";                 // ID del pixel Meta di SFA: se vuoto, niente pixel e niente banner
   var WA_NUMBER = "393939271788";     // WhatsApp di Diana con prefisso 39
+  var MAKE_HOOK = "https://hook.eu2.make.com/4woo21wwqkn83lpulii9r5zm5d2iaya7";
   var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSebyA79XMsugUMF_qnpqNzjJFVzHOv6OHtlcLK9_cSnhe4Ngg/formResponse";
   var F = {nome:"entry.2033897735", tel:"entry.1726021247", ris:"entry.1523693497", det:"entry.136374629", rif:"entry.433048403"};
   // ===========================================
@@ -270,6 +271,14 @@
     body.append(F.ris, r.key + " (" + s + "/" + MAX + ")");
     body.append(F.det, det); body.append(F.rif, code);
     try{ fetch(FORM_URL, {method:"POST", mode:"no-cors", body: body}); }catch(e){}
+    // Avviso immediato su Telegram tramite Make
+    var mk = new URLSearchParams();
+    mk.append("nome", nome); mk.append("telefono", tel);
+    mk.append("risultato", r.key); mk.append("punteggio", s + "/" + MAX);
+    mk.append("ruolo", answers[0] !== undefined ? QUESTIONS[0].o[answers[0]][0] : "-");
+    mk.append("pesa", answers[1] !== undefined ? QUESTIONS[1].o[answers[1]][0] : "-");
+    mk.append("dettaglio", det); mk.append("video", code);
+    try{ fetch(MAKE_HOOK, {method:"POST", mode:"no-cors", keepalive:true, body: mk}); }catch(e){}
     track("std", "Lead", {content_name: "quiz_salone", content_category: code, value: 0, currency: "EUR"});
 
     $("r-badge").textContent = r.key; $("r-badge").style.background = r.color;
