@@ -58,6 +58,11 @@
   .safe{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
   footer{text-align:center;font-size:13px;color:var(--muted);margin-top:26px}
   footer a{color:var(--muted)}
+  .classe{margin-top:16px;background:#fff;border:2px solid var(--accent);border-radius:14px;padding:16px}
+  .classe .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 4px}
+  .classe h3{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:0 0 6px;color:var(--ink)}
+  .classe p{margin:0 0 12px;font-size:15px}
+  .btn-cl{background:var(--accent);color:#fff}
   .hidden{display:none !important}
   #cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:540px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.2);z-index:10}
   #cookie p{margin:0 0 10px}
@@ -127,6 +132,12 @@
 
       <div class="verdict" id="verdict"><h3 id="vt"></h3><p id="vp"></p></div>
       <div class="move"><b>La prima mossa</b><span id="mv"></span></div>
+      <div class="classe" id="classe">
+        <p class="k">Classe pratica gratuita · lunedì 18 gennaio, ore 18</p>
+        <h3>Hai visto quanto ti paghi all'ora? Lunedì 18 ti faccio vedere come sistemarlo</h3>
+        <p>Un'ora online con me: ti do il file che uso con i saloni e lo compiliamo insieme, con i numeri del tuo salone. Iscriviti e lo ricevi subito.</p>
+        <a class="btn btn-cl" id="cl-link" href="https://diana-sfa.github.io/classe/?utm_source=calcolatore&amp;utm_medium=pagina&amp;utm_campaign=classe18gen">Iscriviti e scarica il file</a>
+      </div>
       <p class="safe" style="text-align:left">* Paga netta media di un'acconciatrice assunta a tempo pieno: un riferimento indicativo, non un dato ufficiale.</p>
     </div>
   </div>
@@ -277,6 +288,12 @@
   };
 
   ["netto","ore","giorni","ferie"].forEach(function(id){ $(id).addEventListener("input", calc); });
+  // Riquadro classe 18 gennaio: sparisce dopo l'inizio della classe
+  (function(){
+    var fine = new Date("2027-01-18T17:30:00+01:00");
+    if (new Date() > fine) { var c = $("classe"); if (c) c.classList.add("hidden"); }
+    var l = $("cl-link"); if (l) l.addEventListener("click", function(){ track("custom", "ClicClasse", {content_name: "classe_18_gennaio"}); });
+  })();
   initConsent();
 })();
 </script>
